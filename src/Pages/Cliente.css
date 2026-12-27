@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.cliente-app { min-height: 100vh; background: #f8f7fa; color: #292631; font-family: 'Inter', sans-serif; }
+.cliente-content { width: 100%; max-width: 430px; margin: 0 auto; padding: 20px 20px 32px; }
+.huella { width: 22px; height: 22px; fill: currentColor; flex-shrink: 0; }
+
+.cliente-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.cliente-brand strong { display: block; font-size: 18px; }
+.cliente-brand span, .cliente-sub { color: #716c7a; font-size: 12px; }
+.cliente-logo { width: 36px; height: 36px; border-radius: 10px; background: #7546a8; color: #fff; display: grid; place-items: center; }
+
+.cliente-app h1 { font-size: 24px; margin: 0 0 4px; }
+.cliente-sub { margin: 0 0 8px; }
+.cliente-pet { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 10px; padding: 6px 10px; font-size: 13px; }
+.cliente-pet .huella { width: 18px; color: #7546a8; }
+
+.cliente-card { background: #7546a8; color: #fff; border-radius: 18px; padding: 18px 16px; margin-top: 12px; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card-top h2 { margin: 0; font-size: 18px; overflow-wrap: anywhere; }
+.card-pill { background: #f5c842; color: #292631; border-radius: 20px; padding: 6px 12px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.card-bar { height: 5px; margin: 14px 0; border-radius: 9px; background: #583386; overflow: hidden; }
+.card-bar div { height: 100%; background: #f5c842; }
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 12px; }
+.sello { min-height: 78px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; border: 1px dashed #cdb8e6; background: #684095; }
+.sello b { font-size: 24px; font-weight: 500; }
+.sello small { font-size: 9px; font-weight: 600; }
+.sello.ganado { background: #f5c842; border: 1px solid #f5c842; color: #292631; }
+.card-note { margin: 16px 0 0; font-size: 12px; }
+
+.cliente-premio { display: flex; gap: 14px; align-items: center; padding: 20px 12px; }
+.cliente-premio > span { font-size: 22px; }
+.cliente-premio p { margin: 4px 0 0; font-size: 12px; color: #716c7a; }
+
+.cliente-app h3 { margin: 4px 0 8px; font-size: 17px; }
+.cliente-fila { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #e4e1e8; font-size: 12px; }
+.cliente-fila span { display: block; color: #716c7a; margin-top: 3px; }
+.cliente-fila em { color: #7546a8; font-style: normal; font-weight: 600; }
+
+.cliente-id { display: flex; background: #fff; border: 1px solid #e4e1e8; border-radius: 14px; padding: 12px; margin-top: 14px; font-size: 12px; }
+.cliente-id > div { flex: 1; }
+.cliente-id > div + div { border-left: 1px solid #e4e1e8; padding-left: 14px; }
+.cliente-id small, .cliente-id span { display: block; color: #716c7a; }
+.cliente-id b { display: block; font-size: 18px; margin-top: 6px; }
+.cliente-id span { margin-top: 6px; font-size: 11px; }
+
+.cliente-boton, .cliente-volver { display: block; width: 100%; margin-top: 14px; padding: 13px; border-radius: 10px; text-align: center; font-size: 13px; font-weight: 600; }
+.cliente-boton { background: #7546a8; color: #fff; text-decoration: none; }
+.cliente-volver { background: transparent; border: 1px solid #ddd5e9; color: #7546a8; }
+.cliente-pets { display: flex; flex-wrap: wrap; gap: 8px; }
+.cliente-pets .cliente-pet { flex: 1; }

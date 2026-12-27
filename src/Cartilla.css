@@ -1,0 +1,10 @@
+.cartilla { width: 100%; max-width: 560px; margin: 0 auto; border-radius: 16px; overflow: hidden; background: #fbfaff; color: #35205c; box-shadow: 0 3px 12px #35205c1f; font-family: Inter, sans-serif; }
+.cartilla-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #ffcf40; padding: 13px 16px 22px; border-radius: 0 0 50% 50% / 0 0 18px 18px; font-size: 13px; font-weight: 700; }
+.cartilla-top strong { font-size: 17px; }
+.cartilla-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; padding: 14px 13% 0; }
+.cartilla-grid > div { aspect-ratio: 1.8; display: grid; place-items: center; border-radius: 12px; background: #e6e1f8; font-size: 20px; font-weight: 700; }
+.cartilla-grid > div.on { background: #ffcf40; }
+.cartilla-grid svg { height: 68%; fill: #35205c; }
+.cartilla p { text-align: center; font-size: 13px; font-weight: 600; margin: 14px 10px 6px; }
+.cartilla img { display: block; width: 100%; }
+.cartilla-grid > div.nuevo { animation: estampar .4s .2s both; }

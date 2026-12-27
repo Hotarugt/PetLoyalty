@@ -1,0 +1,22 @@
+A. PROBAR EN TU COMPUTADORA (en la terminal, dentro de la carpeta)
+   npm install
+   npm run dev
+
+B. BASE DE DATOS (supabase.com, plan gratis)
+   1. Crea una cuenta y un proyecto.
+   2. SQL Editor: pega todo supabase.sql y presiona Run.
+   3. Authentication > Users > Add user: tu correo y contraseña (marca auto confirm).
+   4. SQL Editor: ejecuta esto con tu correo:
+      insert into personal select id from auth.users where email = 'TU_CORREO';
+   5. En la configuración de Authentication desactiva el registro de usuarios nuevos.
+   6. Copia la Project URL y la clave publishable (o anon). Nunca la secret.
+   7. Crea un archivo llamado .env junto a package.json:
+      VITE_SUPABASE_URL=tu_url
+      VITE_SUPABASE_KEY=tu_clave
+   8. Detén la terminal (Ctrl + C) y vuelve a correr npm run dev.
+
+C. PUBLICAR (netlify.com)
+   1. npm run build
+   2. Arrastra la carpeta dist a app.netlify.com/drop e inicia sesión para conservar el sitio.
+   3. Abre tu dirección de Netlify, entra, crea un cliente y presiona QR.
+      Genera los QR desde la página publicada, no desde localhost.
