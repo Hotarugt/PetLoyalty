@@ -51,3 +51,14 @@ export async function tarjeta(token) {
   if (!sb) return null;
   return ok(await sb.rpc('ver_tarjeta', { t: token }))[0] || null;
 }
+
+export async function guardarMascotas(id, mascotas) {
+  const cambios = { mascotas, pet: mascotas.map((m) => m.nombre).join(', ') };
+  if (sb) return ok(await sb.from('clientes').update(cambios).eq('id', id));
+  guardar(local().map((c) => (c.id === id ? { ...c, ...cambios } : c)));
+}
+
+export async function subirFoto(c, indice, foto, lista) {
+  if (sb) return ok(await sb.rpc('subir_foto', { t: c.token, indice, foto }));
+  await guardarMascotas(c.id, lista.map((m, i) => (i === indice ? { ...m, foto } : m)));
+}

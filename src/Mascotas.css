@@ -1,0 +1,21 @@
+.avatar-mascota { width: 76px; height: 76px; border-radius: 50%; overflow: hidden; background: #e6e1f8; color: #35205c; display: grid; place-items: center; flex-shrink: 0; }
+.avatar-mascota img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-mascota .huella { width: 55%; height: 55%; }
+.perfiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+.perfiles article { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; border: 1px solid #e2ddf2; border-radius: 14px; padding: 12px; overflow-wrap: anywhere; }
+.perfiles small { color: #6f5a9c; font-size: 12px; }
+.perfiles .nueva { border: 2px dashed #8a63c0; border-radius: 14px; min-height: 120px; }
+.subir { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; position: relative; font-weight: 600; }
+.subir input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.foto { overflow: hidden; }
+.foto .avatar-mascota { width: 100%; height: 100%; }
+.cliente-pet .avatar-mascota { width: 44px; height: 44px; }
+.cliente-pet small { display: block; color: #6f5a9c; font-size: 11px; }
+.ficha { text-align: left; font-size: 13px; }
+.ficha h4 { margin: 12px 0 4px; }
+.ficha form { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.registro { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 6px 0; border-bottom: 1px solid #e2ddf2; }
+.registro small { flex: 1; }
+details { background: #fff; border-radius: 14px; padding: 12px; margin-bottom: 8px; }
+summary { cursor: pointer; font-weight: 600; }
+.cliente-pet .subir { font-size: 10px; }

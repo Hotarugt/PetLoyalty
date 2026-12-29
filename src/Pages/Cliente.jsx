@@ -1,6 +1,10 @@
+import { useState } from 'react';
 import './Cliente.css';
+import Ficha, { dia } from '../Ficha';
+import { subirFoto } from '../db';
 import { Huella } from '../Tarjeta';
 import Cartilla from '../Cartilla';
+import { Avatar, mascotasDe, detalle, reducir } from '../Mascotas';
 
 // Cambia aquí el WhatsApp de la clínica (502 + número, sin espacios).
 const WHATSAPP = '';
@@ -15,7 +19,26 @@ function Cliente({ cliente, onBack }) {
   const sellos = datos.stamps;
   const faltan = 9 - sellos;
   const historial = (datos.historial || []).filter((h) => h.tipo !== 'sello');
-  const mascotas = datos.pet.split(',').map((m) => m.trim()).filter(Boolean);
+  const [fotos, setFotos] = useState({});
+  const [aviso, setAviso] = useState('');
+  const mascotas = mascotasDe(datos).map((m, i) => (fotos[i] ? { ...m, foto: fotos[i] } : m));
+  const proximas = mascotas
+    .flatMap((m) => (m.registros || []).filter((r) => r.proxima).map((r) => ({ ...r, nombre: m.nombre })))
+    .filter((r) => r.proxima >= new Date().toLocaleDateString('en-CA'))
+    .sort((a, b) => a.proxima.localeCompare(b.proxima));
+
+  async function cambiarFoto(e, i) {
+    const archivo = e.target.files[0];
+    if (!archivo) return;
+    try {
+      const foto = await reducir(archivo);
+      if (cliente) await subirFoto(datos, i, foto, mascotas);
+      setFotos((f) => ({ ...f, [i]: foto }));
+      setAviso('Foto guardada');
+    } catch {
+      setAviso('No se pudo guardar la foto. Prueba con una JPG o PNG.');
+    }
+  }
   const codigo = `CLB-${String(datos.id).slice(-5).padStart(5, '0')}`;
 
   return (
@@ -41,11 +64,40 @@ function Cliente({ cliente, onBack }) {
 
         <div className="cliente-pets">
           {mascotas.map((m, i) => (
-            <div className="cliente-pet" key={i}><Huella /> <strong>{m}</strong></div>
+            <div className="cliente-pet" key={i}>
+              <label className="subir">
+                <Avatar m={m} />
+                <span>{m.foto ? 'Cambiar' : 'Subir foto'}</span>
+                <input type="file" accept="image/*" aria-label={`Foto de ${m.nombre}`} onChange={(e) => cambiarFoto(e, i)} />
+              </label>
+              <div><strong>{m.nombre}</strong><small>{detalle(m)}</small></div>
+            </div>
           ))}
         </div>
 
         <div style={{ margin: '12px 0 20px' }}><Cartilla sellos={sellos} /></div>
+
+        {aviso && <p className="cliente-sub" role="status">{aviso}</p>}
+
+        {proximas.length > 0 && (
+          <>
+            <h3>Próximas fechas</h3>
+            {proximas.map((r) => (
+              <div className="cliente-fila" key={r.id}>
+                <div><strong>{r.nombre}: {r.detalle}</strong></div>
+                <em>{dia(r.proxima)}</em>
+              </div>
+            ))}
+          </>
+        )}
+
+        <h3>Mis mascotas</h3>
+        {mascotas.map((m, i) => (
+          <details key={i}>
+            <summary>Ficha de {m.nombre}</summary>
+            <Ficha mascota={m} />
+          </details>
+        ))}
 
         <h3>Tarjetas anteriores</h3>
         {historial.length === 0 && <p className="cliente-sub">Aún no hay tarjetas canjeadas.</p>}

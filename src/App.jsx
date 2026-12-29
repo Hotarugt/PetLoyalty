@@ -3,9 +3,11 @@ import QRCode from 'qrcode';
 import './App.css';
 import Icono from './Icono';
 import Cartilla from './Cartilla';
+import { dia } from './Ficha';
+import Mascotas, { Avatar, mascotasDe } from './Mascotas';
 import { Huella } from './Tarjeta';
 import Cliente from './Pages/Cliente';
-import { sb, listar, guardarCliente, avanzar, tarjeta } from './db';
+import { sb, listar, guardarCliente, guardarMascotas, avanzar, tarjeta } from './db';
 
 const token = new URLSearchParams(window.location.search).get('c');
 
@@ -20,7 +22,7 @@ function TarjetaPublica() {
     );
   }
   if (!c) return <p className="aviso">No pudimos abrir la tarjeta. Pide ayuda en la clínica.</p>;
-  return <Cliente cliente={c} />;
+  return <Cliente cliente={{ ...c, token }} />;
 }
 
 function Login() {
@@ -148,7 +150,7 @@ function Panel({ usuario }) {
     });
   }
 
-  if (vista) return <Cliente cliente={vista === 'demo' ? null : vista} onBack={() => setVista(null)} />;
+  if (vista) return <Cliente cliente={vista === 'demo' ? null : vista} onBack={() => { setVista(null); cargar(); }} />;
 
   const ir = (p) => { setAlternado(false); setPagina(p); setPerfil(null); setBusqueda(''); };
   const actual = clientes.find((c) => c.id === perfil);
@@ -181,6 +183,17 @@ function Panel({ usuario }) {
     a.download = 'clientes-caleb.json';
     a.click();
     URL.revokeObjectURL(a.href);
+  };
+  const limite = new Date(Date.now() + 30 * 864e5).toLocaleDateString('en-CA');
+  const recordatorios = clientes
+    .flatMap((c) => mascotasDe(c).flatMap((m) => (m.registros || [])
+      .filter((r) => r.proxima && r.proxima <= limite)
+      .map((r) => ({ ...r, c, mascota: m.nombre }))))
+    .sort((a, b) => a.proxima.localeCompare(b.proxima));
+  const whatsapp = (r) => {
+    const n = (r.c.phone || '').replace(/\D/g, '');
+    const texto = `Hola ${r.c.name}, te recordamos: ${r.detalle} de ${r.mascota} el ${dia(r.proxima)}. Veterinaria Caleb.`;
+    return `https://wa.me/${n.length === 8 ? `502${n}` : n}?text=${encodeURIComponent(texto)}`;
   };
   const buscador = (
     <input placeholder="Buscar cliente, mascota o teléfono"
@@ -246,12 +259,14 @@ function Panel({ usuario }) {
               </div>
               <div className="acciones">
                 {botonSello(actual)}
-                <button onClick={() => setForm(actual)}>Editar / agregar mascota</button>
+                <button onClick={() => setForm(actual)}>Editar cliente</button>
                 {sb
                   ? <button onClick={() => mostrarQr(actual)}>QR personal</button>
                   : <small>El QR se activa al conectar la base de datos.</small>}
               </div>
             </section>
+            <Mascotas key={actual.id} cliente={actual} ocupado={ocupado}
+              onGuardar={(lista) => hacer(() => guardarMascotas(actual.id, lista))} />
             <section className="caja">
               <h2>Historial</h2>
               <Movimientos lista={[...(actual.historial || [])].reverse()} />
@@ -284,6 +299,16 @@ function Panel({ usuario }) {
 
         {!actual && pagina === 'Dashboard' && (
           <>
+            <section className="caja">
+              <h2>Recordatorios (vencidos y próximos 30 días)</h2>
+              {!recordatorios.length && <p>No hay fechas pendientes.</p>}
+              {recordatorios.map((r) => (
+                <div className="mov" key={`${r.c.id}-${r.id}`}>
+                  <div><strong>{r.mascota}: {r.detalle}</strong><small>{r.c.name} · {dia(r.proxima)}</small></div>
+                  <a href={whatsapp(r)} target="_blank" rel="noreferrer">Enviar WhatsApp</a>
+                </div>
+              ))}
+            </section>
             <section className="banner">
               <h2>9 sellos = 1 pipeta gratis</h2>
               <p>Pequeños premios. Grandes vínculos.</p>
@@ -310,7 +335,7 @@ function Panel({ usuario }) {
             <div className="dos">
               <article className="mini">
                 <div className="quien">
-                  <span className="foto"><Huella /></span>
+                  <span className="foto"><Avatar m={mascotasDe(tc)[0]} /></span>
                   <div><strong>{tc.name}</strong><small>📞 {tc.phone || 'Sin teléfono'}</small></div>
                   <span className="activo-chip"><Huella /> Cliente Activo</span>
                 </div>
@@ -389,7 +414,9 @@ function Panel({ usuario }) {
           <form className="caja modal" onSubmit={enviar}>
             <h2>{form.id ? 'Editar cliente' : 'Nuevo cliente'}</h2>
             <input name="name" placeholder="Nombre del cliente" defaultValue={form.name} required pattern=".*\S.*" />
-            <input name="pet" placeholder="Mascotas (separadas por coma)" defaultValue={form.pet} required pattern=".*\S.*" />
+            {form.id
+              ? <input type="hidden" name="pet" value={form.pet} />
+              : <input name="pet" placeholder="Nombre de la mascota" required pattern=".*\S.*" />}
             <input name="phone" type="tel" placeholder="Teléfono (opcional)" defaultValue={form.phone} />
             <button className="btn" disabled={ocupado}>Guardar</button>
             <button type="button" onClick={() => setForm(null)}>Cancelar</button>
